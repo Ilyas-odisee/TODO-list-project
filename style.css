@@ -1,0 +1,330 @@
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(to bottom, #FFD54F 50%, #64B5F6 50%);
+}
+
+.balk_1{
+    background-color: #F0F8FB;;
+    width: 35%;              /* Moins que la moitié */
+    margin: 5px 0 50px 50px;    height: 400px;
+    border-radius: 10px;
+    margin-top: 5px;
+    padding-top: 15px;
+    font-style: italic;
+    color: aliceblue;
+    padding-bottom: 120px;
+    overflow-y: auto;
+}
+.checkbox{
+    color: #3E4444;
+}
+
+.new-checkbox{
+    background-color: #64B5F6;
+    padding: 4px 8px;
+    border: 1px solid #2196F3;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-block;
+    margin-left: 8px;
+}
+
+.li-todoList{
+    color: #3E4444;
+    list-style-type: none;    
+    display: flex;
+    align-items: start;
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 10px 15px 10px 20px;
+    margin-bottom: 10px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 16px;
+    color: #333;
+    transition: background-color 0.3s ease;
+    gap: 10px;
+    margin-right: 19px;
+    justify-content: space-between;
+}
+
+
+.li-todoList input[type="checkbox"]:checked + .span {
+  text-decoration: line-through;
+  text-decoration-color: black;
+  text-decoration-thickness: 1px;
+  background-color: rgb(106, 244, 106);
+  border-radius: 10px;
+  width: 50px;
+  height: 20px;
+}
+
+
+.li-todoList .span {
+  flex-grow: 1;
+  text-align: left;         /* ← Pour forcer l'alignement à gauche */
+  margin-left: 10px;
+  font-style: italic;
+}
+
+
+
+.title{
+    font-style: oblique;
+    align-items: center;
+    margin-left: 45%;
+}
+
+#todo_list{
+    align-items: center;
+    display: flex;
+    margin-left: 20px;
+    color: #3E4444;
+}
+
+#ul{
+    background-color: aliceblue;
+    color:#2c2c2c;
+    width: 80px;
+    margin: 10px;
+    border-radius: 5px;
+}
+
+/* Style pour le form */
+
+
+
+#formulier{
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 100vw;
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    margin-left: 520px;
+    margin-top: 150px;
+}
+
+.form-card {
+    width: 100%;
+    max-width: 28rem;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    border-radius: 1rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+    justify-content: center;
+    margin-bottom: 200px;
+}
+
+.form-header {
+    padding: 2rem 2rem 1.5rem;
+    text-align: center;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.form-title {
+    font-size: 1.875rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+}
+
+.form-subtitle {
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+.form-content {
+    padding: 2rem;
+}
+
+.task-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.form-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+}
+
+.form-input {
+    height: 3rem;
+    padding: 0 1rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.7);
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+.form-input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.form-input::placeholder {
+    color: #9ca3af;
+}
+
+.form-button {
+    height: 3rem;
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+}
+
+.form-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+}
+
+.form-button:active {
+    transform: translateY(0);
+}
+
+.form-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .container {
+        padding: 0.5rem;
+    }
+    
+    .form-card {
+        margin: 1rem;
+    }
+    
+    .form-header {
+        padding: 1.5rem 1.5rem 1rem;
+    }
+    
+    .form-content {
+        padding: 1.5rem;
+    }
+    
+    .form-title {
+        font-size: 1.5rem;
+    }
+}
+
+/* Animation d'entrée */
+.form-card {
+    animation: slideIn 0.6s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* style du button ajouter une tache */
+
+#btn_add{
+    color: red;
+    margin-left: 45px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    padding: 15px 30px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    text-transform: uppercase;
+    min-width: 200px;
+    display: inline-flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 200px;
+}
+
+.label-category {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  gap: 8px;
+}
+
+
+
+
+/* style pour les sous titre du projet */
+.subtitles-project{
+    margin-left: 45%;
+    margin-top: -350px;
+    font-size: 20px
+}
+
+
+.head-balk1{
+    color:#333;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+}
+.color-before-category {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    background-color: #64B5F6; /* Couleur de la catégorie */
+    border-radius: 50%; /* rond */
+    margin-right: 6px;
+    margin-left: 180px;
+}
+
+.material-symbols-outlined{
+    cursor: pointer;
+}
